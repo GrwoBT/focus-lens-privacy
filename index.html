@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusLens Privacy Policy</title>
+<meta name="description" content="Privacy policy for FocusLens, a fully offline Windows focus utility by Cloudyz. No network, no accounts, no tracking, no ads.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    line-height: 1.65;
+    background: #ffffff;
+    color: #1a1a22;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .35rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .6rem; }
+  p, li { font-size: 1rem; }
+  ul { padding-inline-start: 1.4rem; }
+  li { margin: .35rem 0; }
+  code {
+    font-family: ui-monospace, Consolas, "Cascadia Mono", monospace;
+    font-size: .92em;
+    background: rgba(127, 127, 160, .16);
+    padding: .08em .35em;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; font-size: .96rem; }
+  th, td { border: 1px solid rgba(127, 127, 160, .45); padding: .55rem .7rem; text-align: start; vertical-align: top; }
+  th { background: rgba(127, 127, 160, .14); }
+  .meta { color: #55556a; margin: 0 0 1.5rem; }
+  .summary {
+    border: 1px solid rgba(127, 127, 160, .45);
+    border-inline-start: 4px solid #7c5cff;
+    border-radius: 8px;
+    padding: .9rem 1.1rem;
+    background: rgba(124, 92, 255, .07);
+  }
+  hr { border: 0; border-top: 1px solid rgba(127, 127, 160, .45); margin: 3rem 0; }
+  footer { margin-top: 3rem; color: #55556a; font-size: .92rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #101016; color: #eceaf4; }
+    .meta, footer { color: #a7a5ba; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ======================= English ======================= -->
+  <section lang="en" dir="ltr">
+    <h1>FocusLens Privacy Policy</h1>
+    <p class="meta">Publisher: Cloudyz<br>
+    Last updated: 2026-12-28</p>
+
+    <p class="summary"><strong>In short:</strong> FocusLens is offline by design. It has no
+    networking code, no accounts, no telemetry or analytics, no tracking, no ads, and no
+    auto-update mechanism. Session data exists only in memory and is discarded when the app
+    exits. Settings also exist only in memory unless you explicitly opt in to saving them
+    on your own PC (see “Optional settings file” below). FocusLens creates no user
+    databases and stores no activity history.</p>
+
+    <h2>What FocusLens accesses</h2>
+    <p>To dim everything except your active window, adjust per-monitor software brightness,
+    show break reminders, and run a session timer, FocusLens accesses only the following,
+    locally on your PC:</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Data</th><th scope="col">Why</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The foreground window’s handle and rectangle (position and size only)</td>
+          <td>To position the bright “spotlight” area around the active window.</td>
+        </tr>
+        <tr>
+          <td>The time of your last input (a timestamp, not the input itself)</td>
+          <td>To pause the session timer when you are idle and to avoid reminding you while idle.</td>
+        </tr>
+        <tr>
+          <td>Monitor bounds, work area, DPI scaling, and which monitor is primary</td>
+          <td>To place one dimming overlay per monitor and draw the monitor-arrangement diagram.</td>
+        </tr>
+        <tr>
+          <td>Monitor device names (for example <code>\\.\DISPLAY1</code>)</td>
+          <td>For per-monitor settings. These names are stored only inside the optional
+          settings file described below, and only if you opt in to saving settings.</td>
+        </tr>
+        <tr>
+          <td>Whether Windows is locked or asleep</td>
+          <td>To pause the session timer and hide the overlays while the PC sleeps.</td>
+        </tr>
+        <tr>
+          <td>Elapsed session time, next reminder time, and your current settings</td>
+          <td>To show the interface and schedule reminders. Held in memory only.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What FocusLens never does</h2>
+    <ul>
+      <li>It never captures screenshots or records screen or video content. The overlays are
+      plain translucent dim rectangles; no screen-capture APIs are used anywhere.</li>
+      <li>It never records keystrokes, individual key presses, or mouse coordinates or
+      movement. The only keyboard API used is <code>RegisterHotKey</code> for the global
+      shortcuts. The optional “rebind shortcut” control in Settings captures one shortcut
+      assignment that you intentionally press in that settings page; nothing is logged or
+      stored beyond the shortcut binding itself.</li>
+      <li>It never reads other applications’ window titles, clipboard contents, or content.
+      (Launching FocusLens a second time surfaces the running window via a registered
+      broadcast message, not by searching window titles.)</li>
+      <li>It never injects code into other processes or modifies other applications.</li>
+      <li>It never stores activity history, user profiles on disk, or any personal information.</li>
+      <li>It never sends network requests, “phones home”, or includes telemetry or ads.</li>
+      <li>It never changes your monitor’s physical brightness or backlight. The brightness
+      feature is purely a translucent software-dimming overlay drawn on screen.</li>
+    </ul>
+
+    <h2>Data lifetime</h2>
+    <p>Session data is held in memory inside the running process. When you exit FocusLens
+    (tray icon → Exit), the app closes its overlays and popups, unregisters its hotkeys,
+    disposes of the tray icon and trackers, resets the session clock, and shuts down —
+    discarding all of it.</p>
+
+    <h2>Optional settings file (opt-in only)</h2>
+    <p>By default, FocusLens writes <strong>nothing</strong> to disk. If — and only if — you
+    enable “Save settings on this PC” in Settings, the app writes one small JSON file at
+    <code>%LOCALAPPDATA%\FocusLens\settings.json</code> containing your preferences:
+    dimming, brightness, profile, language, edge-indicator position, idle threshold,
+    per-monitor overrides (including monitor device names), hotkey bindings, onboarding
+    state, and whether Focus Mode was on. It contains no activity or session history, and
+    it never leaves your PC. Turning the option off deletes the file immediately.</p>
+
+    <h2>Optional auto-start (opt-in only)</h2>
+    <p>Auto-start is also off unless you enable it. In the unpackaged (standalone) build it
+    adds a standard per-user <code>HKCU\...\Run</code> registry entry named
+    <code>FocusLens</code>. In the Microsoft Store build it instead enables the packaged
+    <code>windows.startupTask</code>. Turning auto-start off removes the entry or disables
+    the startup task.</p>
+
+    <h2>Children</h2>
+    <p>FocusLens collects no data from anyone, including children.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If FocusLens’s behavior ever changes in a way that affects privacy, this page will be
+    updated and the “Last updated” date above will change.</p>
+
+  </section>
+
+  <hr>
+
+  <!-- ======================= العربية ======================= -->
+  <section lang="ar" dir="rtl">
+    <h1>سياسة خصوصية FocusLens</h1>
+    <p class="meta">الناشر: Cloudyz<br>
+    آخر تحديث: 2026-12-28</p>
+
+    <p class="summary"><strong>باختصار:</strong> صُمّم FocusLens ليعمل دون اتصال بالإنترنت.
+    لا يحتوي على أي كود شبكي، ولا حسابات، ولا قياسات أو تحليلات، ولا تتبع، ولا إعلانات،
+    ولا آلية تحديث تلقائي. بيانات الجلسة موجودة في الذاكرة فقط وتُحذف عند إغلاق التطبيق.
+    والإعدادات أيضاً في الذاكرة فقط ما لم تفعّل بنفسك خيار حفظها على جهازك (انظر «ملف
+    الإعدادات الاختياري» أدناه). لا ينشئ FocusLens أي قواعد بيانات للمستخدم ولا يحفظ أي
+    سجل للنشاط.</p>
+
+    <h2>ما يصل إليه FocusLens</h2>
+    <p>لتعتيم كل شيء عدا النافذة النشطة، وضبط السطوع البرمجي لكل شاشة، وعرض تذكيرات
+    الاستراحة، وتشغيل مؤقت الجلسة، يصل FocusLens محلياً على جهازك إلى ما يلي فقط:</p>
+    <table>
+      <thead>
+        <tr><th scope="col">البيانات</th><th scope="col">السبب</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>مقبض النافذة الأمامية ومستطيلها (الموضع والحجم فقط)</td>
+          <td>لوضع منطقة «التركيز» المضيئة حول النافذة النشطة.</td>
+        </tr>
+        <tr>
+          <td>وقت آخر إدخال منك (طابع زمني، وليس الإدخال نفسه)</td>
+          <td>لإيقاف مؤقت الجلسة مؤقتاً عند الخمول، وتجنّب التذكير أثناء الخمول.</td>
+        </tr>
+        <tr>
+          <td>حدود الشاشات ومساحة العمل ومقياس DPI وأيّ شاشة هي الأساسية</td>
+          <td>لوضع طبقة تعتيم واحدة لكل شاشة ورسم مخطط ترتيب الشاشات.</td>
+        </tr>
+        <tr>
+          <td>أسماء أجهزة الشاشات (مثل <code dir="ltr">\\.\DISPLAY1</code>)</td>
+          <td>لإعدادات كل شاشة على حدة. لا تُحفظ هذه الأسماء إلا داخل ملف الإعدادات
+          الاختياري الموضح أدناه، وفقط إذا فعّلت حفظ الإعدادات.</td>
+        </tr>
+        <tr>
+          <td>حالة قفل Windows أو نومه</td>
+          <td>لإيقاف مؤقت الجلسة مؤقتاً وإخفاء طبقات التعتيم أثناء نوم الجهاز.</td>
+        </tr>
+        <tr>
+          <td>زمن الجلسة المنقضي ووقت التذكير التالي وإعداداتك الحالية</td>
+          <td>لعرض الواجهة وجدولة التذكيرات. تُحفظ في الذاكرة فقط.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>ما لا يفعله FocusLens أبداً</h2>
+    <ul>
+      <li>لا يلتقط صوراً للشاشة ولا يسجل محتوى الشاشة أو الفيديو أبداً. طبقات التعتيم
+      مستطيلات شفافة بسيطة، ولا تُستخدم أي واجهات لالتقاط الشاشة في أي موضع.</li>
+      <li>لا يسجل ضربات المفاتيح أو ضغطات مفاتيح فردية أو إحداثيات الفأرة أو حركتها أبداً.
+      واجهة لوحة المفاتيح الوحيدة المستخدمة هي <code dir="ltr">RegisterHotKey</code>
+      للاختصارات العامة. أما عنصر «إعادة تعيين الاختصار» الاختياري في الإعدادات فيلتقط
+      تعيين اختصار واحد تضغطه قصداً في صفحة الإعدادات تلك؛ ولا يُسجَّل أو يُحفظ شيء
+      عدا ربط الاختصار نفسه.</li>
+      <li>لا يقرأ عناوين نوافذ التطبيقات الأخرى أو محتويات الحافظة أو محتواها أبداً.
+      (تشغيل FocusLens مرة ثانية يُظهر النافذة الجارية عبر رسالة بث مسجلة، لا عبر البحث
+      في عناوين النوافذ.)</li>
+      <li>لا يحقن كوداً في عمليات أخرى ولا يعدّل تطبيقات أخرى أبداً.</li>
+      <li>لا يحفظ سجل نشاط أو ملفات تعريف مستخدم على القرص أو أي معلومات شخصية أبداً.</li>
+      <li>لا يرسل طلبات شبكية ولا «يتصل بالمنزل» ولا يتضمن قياسات أو إعلانات أبداً.</li>
+      <li>لا يغيّر سطوع شاشتك الفعلي أو إضاءتها الخلفية أبداً. ميزة السطوع مجرد طبقة
+      تعتيم برمجية شفافة تُرسم على الشاشة.</li>
+    </ul>
+
+    <h2>عمر البيانات</h2>
+    <p>تُحفظ بيانات الجلسة في ذاكرة العملية الجارية. عند إغلاق FocusLens (أيقونة الدرج ←
+    خروج)، يغلق التطبيق طبقات التعتيم والنوافذ المنبثقة، ويلغي تسجيل اختصاراته، ويتخلص
+    من أيقونة الدرج والمتعقّبات، ويعيد ضبط ساعة الجلسة، ثم يُغلق — فيُحذف كل ذلك.</p>
+
+    <h2>ملف الإعدادات الاختياري (باختيارك فقط)</h2>
+    <p>افتراضياً لا يكتب FocusLens <strong>أي شيء</strong> على القرص. إذا فعّلت — وفقط إذا
+    فعّلت — خيار «حفظ الإعدادات على هذا الجهاز» في الإعدادات، يكتب التطبيق ملف JSON صغيراً
+    واحداً في <code dir="ltr">%LOCALAPPDATA%\FocusLens\settings.json</code> يحتوي على
+    تفضيلاتك: التعتيم، والسطوع، والملف الشخصي، واللغة، وموضع مؤشر الحافة، وحدّ الخمول،
+    وتجاوزات كل شاشة (بما فيها أسماء أجهزة الشاشات)، وروابط الاختصارات، وحالة الجولة
+    التعريفية، وما إذا كان وضع التركيز مفعّلاً. لا يحتوي الملف على أي سجل نشاط أو جلسة،
+    ولا يغادر جهازك أبداً. وإيقاف الخيار يحذف الملف فوراً.</p>
+
+    <h2>التشغيل التلقائي الاختياري (باختيارك فقط)</h2>
+    <p>التشغيل التلقائي متوقف أيضاً ما لم تفعّله. في النسخة غير المعبأة (المستقلة) يضيف
+    إدخالاً قياسياً لكل مستخدم في سجل <code dir="ltr">HKCU\...\Run</code> باسم
+    <code dir="ltr">FocusLens</code>. أما في نسخة Microsoft Store فيفعّل بدلاً من ذلك
+    مهمة بدء التشغيل المعبأة <code dir="ltr">windows.startupTask</code>. وإيقاف التشغيل
+    التلقائي يزيل الإدخال أو يعطّل مهمة بدء التشغيل.</p>
+
+    <h2>الأطفال</h2>
+    <p>لا يجمع FocusLens أي بيانات من أي شخص، بمن فيهم الأطفال.</p>
+
+    <h2>تغييرات هذه السياسة</h2>
+    <p>إذا تغيّر سلوك FocusLens يوماً بما يؤثر في الخصوصية، ستُحدَّث هذه الصفحة وسيتغيّر
+    تاريخ «آخر تحديث» أعلاه.</p>
+
+  </section>
+
+  <footer>
+    <p>FocusLens — © Cloudyz. This page loads no external resources and contains no
+    scripts or tracking.</p>
+  </footer>
+
+</main>
+</body>
+</html>
